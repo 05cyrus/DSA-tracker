@@ -1,0 +1,172 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #d4af37;
+  --primary-light: #e5c158;
+  --primary-dark: #b8941e;
+  --secondary: #6b7280;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --bg: #1a2942;
+  --bg-light: #2d3f5b;
+  --bg-lighter: #3a4f6f;
+  --text: #f1f5f9;
+  --text-muted: #9ca3af;
+  --border: #4a5f7f;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-light) 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a2942 0%, #2d3f5b 100%);
+  background-attachment: fixed;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.app-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="M10 10 Q50 50 90 10" fill="none" stroke="rgba(212,175,55,0.03)" stroke-width="0.5"/><path d="M20 30 Q60 70 100 30" fill="none" stroke="rgba(212,175,55,0.03)" stroke-width="0.5"/></svg>');
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.app-header {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: transparent;
+  border-radius: 0;
+  margin-bottom: 3rem;
+  box-shadow: none;
+}
+
+.app-header h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #d4af37;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.app-header p {
+  color: rgba(241, 245, 249, 0.8);
+  font-size: 1.1rem;
+  opacity: 0.9;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.app-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  min-height: calc(100vh - 300px);
+  position: relative;
+  z-index: 1;
+}
+
+.btn-generate,
+.btn-new-calendar,
+.btn-clear-all {
+  background: linear-gradient(135deg, #d4af37 0%, #c49d2e 100%);
+  color: #1a2942;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.btn-generate:hover,
+.btn-new-calendar:hover,
+.btn-clear-all:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.45);
+  background: linear-gradient(135deg, #e5c158 0%, #d4af37 100%);
+}
+
+.btn-generate:active,
+.btn-new-calendar:active,
+.btn-clear-all:active {
+  transform: translateY(-1px);
+}
+
+.btn-new-calendar {
+  margin-top: 2rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+}
+
+.btn-clear-all {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  z-index: 100;
+}
+
+.btn-clear-all:hover {
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0.5rem;
+  }
+
+  .app-header {
+    padding: 2rem 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .app-header p {
+    font-size: 0.9rem;
+  }
+
+  .app-main {
+    padding: 0;
+  }
+
+  .btn-clear-all {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}
