@@ -79,6 +79,7 @@ function DayCard({ day, dayIndex, onTaskToggle, onTaskReorder, onMoveTask, dragg
               <TaskItem
                 task={task}
                 onToggle={() => onTaskToggle(dayIndex, task.id)}
+                dayDate={dateObj}
               />
             </div>
           ))
